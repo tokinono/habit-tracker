@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>習慣トラッカー</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header>
+    <div class="month-nav">
+      <button id="prev-month">◀ 前月</button>
+      <h1 id="month-title">カレンダー</h1>
+      <button id="next-month">次月 ▶</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ハンコの色と意味の説明（凡例） -->
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #ffdf00, #ff4b4b, #9c27b0);"></span> Instagram</div>
+      <div class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #34a853, #4285f4);"></span> Googleビジネス</div>
+      <div class="legend-item"><span class="legend-color" style="background-color: #f5ac3c;"></span> HP更新</div>
+      <div class="legend-item"><span class="legend-color" style="background-color: #64d783;"></span> LINE</div>
+    </div>
+
+    <!-- 曜日表示エリア -->
+    <div class="weekdays">
+      <div class="sun">日</div>
+      <div>月</div>
+      <div>火</div>
+      <div>水</div>
+      <div>木</div>
+      <div>金</div>
+      <div class="sat">土</div>
+    </div>
+
+    <!-- カレンダー表示エリア -->
+    <div id="calendar" class="calendar"></div>
+
+    <!-- 体重記録エリア -->
+    <div class="weight-section">
+      <h2>本日の体重</h2>
+      <div class="input-group">
+        <input type="number" id="weight-input" step="0.1" placeholder="例: 65.5">
+        <button id="save-weight">記録する</button>
+      </div>
+      <p id="weight-display"></p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
