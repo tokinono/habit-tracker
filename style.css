@@ -3,27 +3,27 @@ body {
     text-align: center;
     margin: 0;
     padding: 10px;
-    background-color: #f0f4f8; /* スッキリとしたライトグレーがかったブルー */
-    color: #334155; /* 深みのあるスレートグレーで落ち着いた印象に */
-  }
-  
-  h1, h2 { 
+    background-color: #f0f4f8; 
+    color: #334155; 
+}
+
+h1, h2 { 
     font-size: 1.3rem; 
-    color: #1e293b; /* タイトルは濃いグレーで引き締める */
-  }
-  
-  /* --- 月切り替えナビゲーション --- */
-  .month-nav {
+    color: #1e293b; 
+}
+
+/* --- 月切り替えナビゲーション --- */
+.month-nav {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 20px;
     margin-bottom: 15px;
-  }
-  
-  .month-nav button {
+}
+
+.month-nav button {
     background-color: #ffffff;
-    color: #3b82f6; /* モダンなブルー */
+    color: #3b82f6; 
     border: 1.5px solid #e2e8f0;
     padding: 8px 18px;
     font-size: 0.9rem;
@@ -32,19 +32,19 @@ body {
     cursor: pointer;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
     transition: all 0.2s ease;
-  }
-  
-  .month-nav button:hover {
+}
+
+.month-nav button:hover {
     border-color: #3b82f6;
-  }
-  
-  .month-nav button:active {
+}
+
+.month-nav button:active {
     transform: translateY(2px);
     background-color: #f8fafc;
-  }
-  
-  /* --- ハンコの意味（凡例）エリア --- */
-  .legend {
+}
+
+/* --- ハンコの意味（凡例）エリア --- */
+.legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -56,117 +56,120 @@ body {
     max-width: 500px;
     margin-left: auto;
     margin-right: auto;
-  }
-  
-  .legend-item {
+}
+
+.legend-item {
     display: flex;
     align-items: center;
     gap: 5px;
-  }
-  
-  .legend-color {
+}
+
+.legend-color {
     width: 14px;
     height: 14px;
     border-radius: 50%;
     display: inline-block;
-  }
-  
-  /* --- 曜日のレイアウト --- */
-  .weekdays {
+}
+
+/* --- 曜日のレイアウト --- */
+.weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
+    gap: 4px; /* gapを縮小 */
     max-width: 500px;
     margin: 0 auto 6px auto;
     font-weight: bold;
     font-size: 0.9rem;
     color: #64748b;
-  }
-  
-  .weekdays div { padding: 5px 0; }
-  .weekdays .sun { color: #ef4444; } /* 視認性の高い赤 */
-  .weekdays .sat { color: #3b82f6; } /* 視認性の高い青 */
-  
-  /* --- カレンダーのレイアウト --- */
-  .calendar {
+}
+
+.weekdays div { padding: 5px 0; }
+.weekdays .sun { color: #ef4444; } 
+.weekdays .sat { color: #3b82f6; } 
+
+/* --- カレンダーのレイアウト --- */
+.calendar {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
+    gap: 3px; /* スマホ用に隙間を詰める */
     max-width: 500px;
     margin: 0 auto;
-  }
-  
-  /* 1日分のマスのデザイン */
-  .day {
+}
+
+/* 1日分のマスのデザイン */
+.day {
     background: #ffffff;
-    padding: 6px 4px;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0; /* 薄い枠線で引き締める */
+    padding: 4px 2px; /* スマホ用に余白を詰める */
+    border-radius: 8px;
+    border: 1px solid #e2e8f0; 
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
     display: flex;
     flex-direction: column;
-    min-height: 85px;
+    min-height: 70px;
     transition: all 0.2s;
-  }
-  
-  .day-header {
+    box-sizing: border-box; /* はみ出し防止 */
+}
+
+.day-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 6px;
-  }
-  
-  .date-num {
-    font-size: 0.9rem;
+    padding: 0 2px;
+}
+
+.date-num {
+    font-size: 0.85rem;
     font-weight: bold;
     color: #334155;
-  }
-  
-  .day-weight {
-    font-size: 0.75rem;
+}
+
+.day-weight {
+    font-size: 0.7rem;
     color: #ef4444;
     font-weight: bold;
-  }
-  
-  /* --- 日付の状態によるデザイン変更 --- */
-  .day.past {
+}
+
+/* --- 日付の状態によるデザイン変更 --- */
+.day.past {
     background-color: #f8fafc;
     opacity: 0.8;
-  }
-  
-  /* 今日のデザイン */
-  .day.today {
+}
+
+.day.today {
     background-color: #eff6ff;
-    border: 2px solid #3b82f6; /* 青い枠線でハッキリ強調 */
-  }
-  
-  .day.future { background-color: #ffffff; }
-  
-  .day.other-month {
+    border: 2px solid #3b82f6; 
+}
+
+.day.future { background-color: #ffffff; }
+
+.day.other-month {
     background-color: #f1f5f9;
     opacity: 0.6;
     border-color: transparent;
-  }
-  .day.other-month .date-num {
+}
+.day.other-month .date-num {
     color: #94a3b8;
     font-weight: normal;
-  }
-  
-  .day.past .stamp:not(.active) { border-color: #e2e8f0; color: #cbd5e1; }
-  
-  /* --- 4つのハンコを並べるエリア --- */
-  .stamps-grid {
+}
+
+.day.past .stamp:not(.active) { border-color: #e2e8f0; color: #cbd5e1; }
+
+/* --- 4つのハンコを並べるエリア --- */
+.stamps-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    gap: 4px;
+    gap: 2px; /* スタンプの隙間を詰める */
     flex-grow: 1;
-  }
-  
- /* ハンコの基本デザイン */
- .stamp {
+    justify-items: center;
+    align-items: center;
+}
+
+/* ハンコの基本デザイン（★月表示用：小さくする） */
+.stamp {
     border-radius: 50%;
-    border: 1.5px dashed #cbd5e1; /* ドットより少しシャープな破線 */
+    border: 1.5px dashed #cbd5e1; 
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -177,32 +180,30 @@ body {
     user-select: none;
     transition: transform 0.1s, background 0.2s;
     
-    /* ここから追加：まん丸を維持する設定 */
-    aspect-ratio: 1 / 1; /* 縦横比を1:1に固定 */
+    aspect-ratio: 1 / 1; 
     width: 100%;
-    max-width: 45px; /* 大きくなりすぎないように制限 */
-    max-height: 45px;
-    margin: 0 auto; /* 中央寄せ */
-  }
-  
-  .stamp:active {
+    max-width: 22px; /* はみ出ないように小さく */
+    max-height: 22px;
+}
+
+.stamp:active {
     transform: scale(0.9);
-  }
-  
-  /* それぞれのハンコの文字 */
-  .stamp-0::after { content: 'インスタ'; font-size: 0.45rem; }
-  .stamp-1::after { content: 'G'; font-size: 0.75rem; font-family: sans-serif; }
-  .stamp-2::after { content: 'HP'; }
-  .stamp-3::after { content: 'LINE'; font-size: 0.5rem; }
-  
-  /* ハンコを押した時のカラー（指定された色を維持） */
-  .stamp-0.active { background: linear-gradient(135deg, #ffdf00, #ff4b4b, #9c27b0); border: 1px solid transparent; color: white; }
-  .stamp-1.active { background: linear-gradient(135deg, #34a853, #4285f4); border: 1px solid transparent; color: white; }
-  .stamp-2.active { background-color: #f5ac3c; border: 1px solid #f5ac3c; color: white; }
-  .stamp-3.active { background-color: #64d783; border: 1px solid #64d783; color: white; }
-  
-  /* --- 体重入力エリア --- */
-  .weight-section {
+}
+
+/* それぞれのハンコの文字（★月表示用：はみ出ないように文字も小さく） */
+.stamp-0::after { content: 'ｲﾝｽﾀ'; font-size: 0.35rem; } 
+.stamp-1::after { content: 'G'; font-size: 0.5rem; font-family: sans-serif; }
+.stamp-2::after { content: 'HP'; font-size: 0.4rem; }
+.stamp-3::after { content: 'LINE'; font-size: 0.35rem; }
+
+/* ハンコを押した時のカラー */
+.stamp-0.active { background: linear-gradient(135deg, #ffdf00, #ff4b4b, #9c27b0); border: 1px solid transparent; color: white; }
+.stamp-1.active { background: linear-gradient(135deg, #34a853, #4285f4); border: 1px solid transparent; color: white; }
+.stamp-2.active { background-color: #f5ac3c; border: 1px solid #f5ac3c; color: white; }
+.stamp-3.active { background-color: #64d783; border: 1px solid #64d783; color: white; }
+
+/* --- 体重入力エリア --- */
+.weight-section {
     margin-top: 35px;
     background: #ffffff;
     padding: 20px;
@@ -213,18 +214,17 @@ body {
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 30px;
-  }
-  
-  .input-group {
+}
+
+.input-group {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 12px;
     margin-bottom: 15px;
-  }
-  
-  /* 入力枠 */
-  input {
+}
+
+input {
     padding: 12px 15px;
     font-size: 1rem;
     width: 110px;
@@ -234,50 +234,49 @@ body {
     color: #334155;
     background-color: #f8fafc;
     transition: border-color 0.2s;
-  }
-  
-  input:focus {
+}
+
+input:focus {
     border-color: #3b82f6;
     background-color: #ffffff;
-  }
-  
-  /* 記録するボタン（グラデーションを廃止し、見やすい青一色に） */
-  button#save-weight {
+}
+
+button#save-weight {
     padding: 12px 25px;
     font-size: 1rem;
     font-weight: bold;
-    background-color: #2563eb; /* クッキリとしたモダンな青 */
+    background-color: #2563eb; 
     color: #ffffff;
     border: none;
-    border-radius: 12px; /* ピル型から少し角のあるスタイリッシュな形に */
+    border-radius: 12px; 
     cursor: pointer;
     box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
     transition: all 0.2s ease;
-  }
-  
-  button#save-weight:hover {
+}
+
+button#save-weight:hover {
     background-color: #1d4ed8;
-  }
-  
-  button#save-weight:active {
+}
+
+button#save-weight:active {
     transform: translateY(2px);
     box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
-  }
-  
-  #weight-display {
+}
+
+#weight-display {
     font-weight: bold;
     color: #2563eb;
-  }
+}
 
-  /* --- 週表示用レイアウトの追加 --- */
-/* 週モードの時に縦並びにする設定 */
+/* ========================================= */
+/* --- 週表示用レイアウトの追加 --- */
+/* ========================================= */
 .calendar.weekly-mode {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-/* 週モード時の各日のレイアウト（左右分割） */
 .calendar.weekly-mode .day {
     display: flex;
     flex-direction: row;
@@ -286,29 +285,37 @@ body {
     padding: 10px;
 }
 
-/* 左側（日付、体重、スタンプ） */
 .calendar.weekly-mode .day-left {
     display: flex;
     flex-direction: column;
-    width: 32%; /* 45%から32%に縮小し、スタンプ側をコンパクトに */
+    width: 32%; 
     gap: 8px;
 }
 
-/* 右側（コメント欄） */
 .calendar.weekly-mode .day-right {
     display: flex;
-    width: 65%; /* 50%から65%に拡大し、コメント欄を横長に */
+    width: 65%; 
     align-items: center;
 }
 
-/* スタンプの間隔を寄せる設定 */
+/* 週表示の時のスタンプの並び方 */
 .calendar.weekly-mode .stamps-grid {
-    grid-template-columns: 45px 45px; /* 固定幅にして広がりを防ぐ */
-    justify-content: flex-start; /* 左側に寄せて配置 */
-    gap: 6px; /* スタンプ同士の隙間 */
+    grid-template-columns: 42px 42px; /* 少し大きめの固定幅 */
+    justify-content: flex-start; 
+    gap: 6px; 
 }
 
-/* 月モードではコメント欄と分割コンテナを無効化・非表示にする設定 */
+/* ★週表示の時はスタンプを大きく戻す */
+.calendar.weekly-mode .stamp {
+    max-width: 42px;
+    max-height: 42px;
+}
+/* ★週表示の時は文字サイズとテキストを元に戻す */
+.calendar.weekly-mode .stamp-0::after { content: 'インスタ'; font-size: 0.45rem; }
+.calendar.weekly-mode .stamp-1::after { font-size: 0.75rem; }
+.calendar.weekly-mode .stamp-2::after { font-size: 0.6rem; }
+.calendar.weekly-mode .stamp-3::after { font-size: 0.5rem; }
+
 .day-right {
     display: none;
 }
@@ -316,10 +323,8 @@ body {
     display: flex;
 }
 
-/* コメント入力欄のデザイン（3行×30文字程度） */
 .day-comment {
     width: 100%;
-    /* 3行分の高さと、約30文字が入る幅を想定 */
     height: 4.5em; 
     resize: none;
     border: 1px solid #cbd5e1;
@@ -329,6 +334,7 @@ body {
     color: #334155;
     background-color: #f8fafc;
     transition: border-color 0.2s;
+    box-sizing: border-box; /* コメント欄のはみ出し防止 */
 }
 
 .day-comment:focus {
