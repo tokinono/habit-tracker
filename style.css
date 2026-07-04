@@ -163,8 +163,8 @@ body {
     flex-grow: 1;
   }
   
-  /* ハンコの基本デザイン */
-  .stamp {
+ /* ハンコの基本デザイン */
+ .stamp {
     border-radius: 50%;
     border: 1.5px dashed #cbd5e1; /* ドットより少しシャープな破線 */
     cursor: pointer;
@@ -176,6 +176,13 @@ body {
     color: #94a3b8;
     user-select: none;
     transition: transform 0.1s, background 0.2s;
+    
+    /* ここから追加：まん丸を維持する設定 */
+    aspect-ratio: 1 / 1; /* 縦横比を1:1に固定 */
+    width: 100%;
+    max-width: 45px; /* 大きくなりすぎないように制限 */
+    max-height: 45px;
+    margin: 0 auto; /* 中央寄せ */
   }
   
   .stamp:active {
@@ -261,3 +268,71 @@ body {
     font-weight: bold;
     color: #2563eb;
   }
+
+  /* --- 週表示用レイアウトの追加 --- */
+/* 週モードの時に縦並びにする設定 */
+.calendar.weekly-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 週モード時の各日のレイアウト（左右分割） */
+.calendar.weekly-mode .day {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+/* 左側（日付、体重、スタンプ） */
+.calendar.weekly-mode .day-left {
+    display: flex;
+    flex-direction: column;
+    width: 32%; /* 45%から32%に縮小し、スタンプ側をコンパクトに */
+    gap: 8px;
+}
+
+/* 右側（コメント欄） */
+.calendar.weekly-mode .day-right {
+    display: flex;
+    width: 65%; /* 50%から65%に拡大し、コメント欄を横長に */
+    align-items: center;
+}
+
+/* スタンプの間隔を寄せる設定 */
+.calendar.weekly-mode .stamps-grid {
+    grid-template-columns: 45px 45px; /* 固定幅にして広がりを防ぐ */
+    justify-content: flex-start; /* 左側に寄せて配置 */
+    gap: 6px; /* スタンプ同士の隙間 */
+}
+
+/* 月モードではコメント欄と分割コンテナを無効化・非表示にする設定 */
+.day-right {
+    display: none;
+}
+.calendar.weekly-mode .day-right {
+    display: flex;
+}
+
+/* コメント入力欄のデザイン（3行×30文字程度） */
+.day-comment {
+    width: 100%;
+    /* 3行分の高さと、約30文字が入る幅を想定 */
+    height: 4.5em; 
+    resize: none;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px;
+    font-size: 0.85rem;
+    color: #334155;
+    background-color: #f8fafc;
+    transition: border-color 0.2s;
+}
+
+.day-comment:focus {
+    border-color: #3b82f6;
+    outline: none;
+    background-color: #ffffff;
+}
